@@ -203,19 +203,30 @@ async function search(nameFromBookmark=null){
     if(!titleMatch){ resultDiv.textContent='タイトルを取得できませんでした。'; return; }
     const title=titleMatch[1];
     if(title.includes('Page not found')){ resultDiv.textContent='無効な名前です。' }
-    else if(title.includes('Raw Free')){
-      resultDiv.innerHTML=`検索結果: <strong>${title}</strong>`;
-      iframe.src=url; iframe.style.display='block';
-      fullscreenBtn.style.display='inline-block';
-      bookmarkBtn.style.display='inline-block';
-      homeBtn.style.display='inline-block';
-      bookmarkBtn.dataset.title=title;
-      bookmarkBtn.dataset.name=name;
-      bookmarkBtn.dataset.url=url;
-      searchBox.style.display='none';
-    }else{ resultDiv.textContent='⚠ 不明なページタイトルです。'; }
-  }catch(err){ console.error(err); resultDiv.textContent='エラーが発生しました。'; }
-}
+  else if(title.includes('Raw Free')){
+    // 検索結果表示
+    resultDiv.innerHTML = `検索結果: <strong>${title}</strong>`;
+    
+    // 「マンガを表示」ボタン作成
+    const viewBtn = document.createElement('button');
+    viewBtn.textContent = '▶ マンガを見る';
+    viewBtn.onclick = () => {
+      document.getElementById('searchBox').style.display = 'none';
+      document.getElementById('result').style.display = 'none';
+      const iframe = document.getElementById('preview');
+      iframe.src = url;
+      iframe.style.display = 'block';
+      document.getElementById('bookmarkBtn').style.display = 'inline-block';
+      document.getElementById('homeBtn').style.display = 'inline-block';
+    };
+    resultDiv.appendChild(document.createElement('br'));
+    resultDiv.appendChild(viewBtn);
+  
+    // ボタン情報保存
+    bookmarkBtn.dataset.title = title;
+    bookmarkBtn.dataset.name = name;
+    bookmarkBtn.dataset.url = url;
+  }
 
 function goHome(){
   document.getElementById('preview').style.display='none';
